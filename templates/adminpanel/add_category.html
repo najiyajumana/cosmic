@@ -1,0 +1,88 @@
+{% extends "adminpanel/base.html" %}
+
+{% block content %}
+
+<div class="add-category-container">
+
+<h2>Add Category</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<div class="form-group">
+<label>Category Name</label>
+<input type="text" name="name" placeholder="Enter category name" required>
+</div>
+
+<div class="form-group">
+<label>Description</label>
+<textarea name="description" placeholder="Enter description"></textarea>
+</div>
+
+<div class="form-group">
+<label>Category Image</label>
+<input type="file" name="image">
+</div>
+
+<button type="submit" class="add-btn">Add Category</button>
+
+</form>
+
+</div>
+
+<style>
+
+.add-category-container{
+background:white;
+padding:40px;
+border-radius:10px;
+max-width:500px;
+box-shadow:0 3px 10px rgba(0,0,0,0.08);
+}
+
+.add-category-container h2{
+margin-bottom:25px;
+}
+
+.form-group{
+margin-bottom:20px;
+}
+
+.form-group label{
+display:block;
+margin-bottom:6px;
+font-weight:500;
+}
+
+.form-group input,
+.form-group textarea{
+width:100%;
+padding:10px;
+border:1px solid #ccc;
+border-radius:6px;
+font-size:14px;
+}
+
+textarea{
+height:80px;
+resize:none;
+}
+
+.add-btn{
+margin-top:10px;
+background:#111;
+color:white;
+padding:10px 18px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+.add-btn:hover{
+background:#333;
+}
+
+</style>
+
+{% endblock %}

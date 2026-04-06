@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="category-section">
+
+    
+    <div class="category-header">
+        <h1>Shop by Category</h1>
+        <p>Explore our beauty collections</p>
+    </div>
+
+    
+    <div class="category-grid">
+
+        {% for category in categories %}
+
+        
+        <a href="{% url 'products' %}?category={{ category.id }}" class="category-card">
+
+            
+            <img src="{{ category.image.url }}" class="category-img">
+
+            
+            <div class="category-overlay">
+                <h3>{{ category.name }}</h3>
+                <p>{{ category.description }}</p>
+            </div>
+
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<style>
+
+
+
+.category-section {
+    padding: 60px;
+    background: #efe3d6;
+}
+
+
+
+.category-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.category-header h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.category-header p {
+    font-size: 16px;
+    color: #666;
+}
+
+
+
+.category-grid {
+    display: flex;
+    gap: 30px;
+}
+
+
+
+.category-card {
+    flex: 1;
+    position: relative;
+    border-radius: 30px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: 0.4s ease;
+    text-decoration: none;
+    color: inherit;
+}
+
+
+
+.category-img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    transition: 0.4s ease;
+}
+
+
+
+.category-overlay {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+    right: 25px;
+    background: white;
+    border-radius: 22px;
+    padding: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+}
+
+
+
+.category-overlay h3 {
+    margin: 0 0 8px;
+    font-size: 22px;
+}
+
+.category-overlay p {
+    margin: 0;
+    font-size: 15px;
+    color: #666;
+    line-height: 1.6;
+}
+
+
+
+.category-card:hover {
+    transform: translateY(-8px);
+}
+
+.category-card:hover .category-img {
+    transform: scale(1.05);
+}
+
+</style>
+
+{% endblock %}

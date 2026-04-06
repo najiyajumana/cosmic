@@ -1,0 +1,162 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+
+.success-container{
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:80vh;
+background:#f6f6f6;
+padding:40px;
+}
+
+.success-card{
+background:#fff;
+width:520px;
+padding:45px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 6px 20px rgba(0,0,0,0.08);
+}
+
+.check-icon{
+width:90px;
+height:90px;
+background:#dff3e5;
+color:#28a745;
+font-size:42px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+margin:0 auto 25px;
+}
+
+.success-title{
+font-size:30px;
+font-weight:600;
+margin-bottom:12px;
+}
+
+.success-text{
+color:#666;
+margin-bottom:30px;
+font-size:16px;
+}
+
+.order-box{
+background:#efe4d8;
+padding:25px;
+border-radius:14px;
+text-align:left;
+margin-bottom:30px;
+}
+
+.order-row{
+display:flex;
+justify-content:space-between;
+margin-bottom:12px;
+font-size:16px;
+}
+
+.order-total{
+font-weight:600;
+font-size:18px;
+}
+
+.success-buttons{
+display:flex;
+justify-content:center;
+gap:20px;
+}
+
+.btn-outline{
+padding:12px 26px;
+border:2px solid #333;
+border-radius:30px;
+text-decoration:none;
+color:#333;
+font-weight:500;
+transition:0.3s;
+}
+
+.btn-outline:hover{
+background:#333;
+color:white;
+}
+
+.btn-dark{
+padding:12px 26px;
+background:#333;
+border-radius:30px;
+text-decoration:none;
+color:white;
+font-weight:500;
+transition:0.3s;
+}
+
+.btn-dark:hover{
+background:black;
+}
+
+</style>
+
+
+<div class="success-container">
+
+<div class="success-card">
+
+<div class="check-icon">
+✓
+</div>
+
+<div class="success-title">
+Order Placed Successfully!
+</div>
+
+<div class="success-text">
+Thank you for shopping with Cosmiq. Your beauty journey continues.
+</div>
+
+
+<div class="order-box">
+
+<div class="order-row">
+<span>Order ID:</span>
+<span>#CMQ{{ order.id|stringformat:"05d" }}</span>
+</div>
+
+<div class="order-row">
+<span>Date:</span>
+<span>{{ order.created_at|date:"F j, Y" }}</span>
+</div>
+
+<hr>
+
+<div class="order-row order-total">
+<span>Total Amount:</span>
+<span>₹{{ order.total_price }}</span>
+</div>
+
+</div>
+
+
+<div class="success-buttons">
+
+<a href="{% url 'my_orders' %}" class="btn-outline">
+View My Orders
+</a>
+
+<a href="{% url 'home' %}" class="btn-dark">
+Continue Shopping
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

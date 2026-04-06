@@ -1,0 +1,193 @@
+{% load socialaccount %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cosmiq – Login</title>
+
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffe4ec, #fdfbfb);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .cosmiq-card {
+            background: white;
+            padding: 40px;
+            width: 380px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+            text-align: center;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cosmiq-card h2 {
+            margin-bottom: 25px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 15px;
+            border-radius: 30px;
+            border: 1px solid #ddd;
+            outline: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .input-field:focus {
+            border-color: #ff4d6d;
+            box-shadow: 0 0 10px rgba(255,77,109,0.25);
+        }
+
+        .cosmiq-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #ff4d6d, #ff758f);
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .cosmiq-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255,77,109,0.35);
+        }
+
+        .google-btn {
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            color: black;
+            padding: 12px;
+            text-decoration: none;
+            font-weight: 500;
+            gap: 10px;
+            border-radius: 30px;
+            border: 1px solid #ddd;
+            transition: 0.3s ease;
+        }
+
+        .google-btn:hover {
+            background: #f1f1f1;
+        }
+
+        
+        .error-msg {
+            font-size: 13px;
+            margin-bottom: 15px;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .error-msg.blocked {
+            background: #ffe5e5;
+            color: #d90429;
+            border-left: 5px solid #d90429;
+        }
+
+        .error-msg.normal {
+            background: #ffe5ec;
+            color: #ff2e63;
+        }
+
+        .success-msg {
+            color: #2ecc71;
+            font-size: 13px;
+            margin-bottom: 15px;
+            background: #eafaf1;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .link-text {
+            margin-top: 18px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .link-text a {
+            text-decoration: none;
+            color: #ff4d6d;
+            font-weight: bold;
+        }
+
+        .link-text a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="cosmiq-card">
+    <h2>Welcome Back </h2>
+
+    {% if error %}
+        <div class="error-msg {% if 'blocked' in error %}blocked{% else %}normal{% endif %}">
+            {% if 'blocked' in error %}
+                🚫 {{ error }}
+            {% else %}
+                {{ error }}
+            {% endif %}
+        </div>
+    {% endif %}
+
+    {% if success %}
+        <div class="success-msg">
+            {{ success }}
+        </div>
+    {% endif %}
+
+    
+    <form method="POST" autocomplete="off">
+        {% csrf_token %}
+
+        <input type="email" name="email" placeholder="Email Address" class="input-field" required>
+
+        <input type="password" name="password" placeholder="Password" class="input-field" required>
+
+        <button type="submit" class="cosmiq-btn">
+            Login
+        </button>
+    </form>
+
+    
+    <a href="{% provider_login_url 'google' %}" class="google-btn">
+        Continue with Google
+    </a>
+
+    <div class="link-text">
+        <a href="{% url 'forgot_password' %}">Forgot Password?</a>
+    </div>
+
+    <div class="link-text">
+        Don't have an account? <a href="{% url 'signup' %}">Signup</a>
+    </div>
+</div>
+
+</body>
+</html>

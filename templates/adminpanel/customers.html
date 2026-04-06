@@ -1,0 +1,114 @@
+{% extends "adminpanel/base.html" %}
+
+{% block content %}
+
+<div class="customers-container">
+
+<h2>Customer Management</h2>
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for customer in customers %}
+
+<tr>
+<td>{{ customer.id }}</td>
+<td>{{ customer.username }}</td>
+<td>{{ customer.email }}</td>
+
+<td>
+{% if customer.is_active %}
+<span class="active">Active</span>
+{% else %}
+<span class="blocked">Blocked</span>
+{% endif %}
+</td>
+
+<td>
+
+<a href="{% url 'toggle_customer_status' customer.id %}" class="action-btn">
+
+{% if customer.is_active %}
+Block
+{% else %}
+Unblock
+{% endif %}
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+<style>
+
+.customers-container{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 3px 10px rgba(0,0,0,0.08);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th{
+background:#f4f4f4;
+padding:14px;
+text-align:left;
+}
+
+td{
+padding:14px;
+border-bottom:1px solid #eee;
+}
+
+.active{
+color:green;
+font-weight:600;
+}
+
+.blocked{
+color:red;
+font-weight:600;
+}
+
+.action-btn{
+background:#111;
+color:white;
+padding:6px 12px;
+border-radius:6px;
+text-decoration:none;
+font-size:13px;
+}
+
+.action-btn:hover{
+background:#333;
+}
+
+</style>
+
+{% endblock %}
+

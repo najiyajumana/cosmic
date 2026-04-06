@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="orders-page">
+
+<h2>My Orders</h2>
+
+<table class="orders-table">
+
+<thead>
+<tr>
+<th>Order ID</th>
+<th>Date</th>
+<th>Total Price</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for order in orders %}
+
+<tr>
+
+<td>#{{ order.id }}</td>
+
+<td>{{ order.created_at|date:"d M Y" }}</td>
+
+<td>₹{{ order.total_price }}</td>
+
+<td>
+<span class="status {{ order.status }}">
+{{ order.status }}
+</span>
+</td>
+
+<td>
+
+<a href="{% url 'order_details' order.id %}" class="btn details">
+Details
+</a>
+
+{% if order.status != "Cancelled" %}
+
+<a href="{% url 'cancel_order' order.id %}" class="btn cancel">
+Cancel
+</a>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+
+<style>
+
+.orders-page{
+padding:60px;
+background:#f7f7f7;
+min-height:100vh;
+}
+
+.orders-table{
+width:100%;
+border-collapse:collapse;
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+.orders-table th{
+background:#f1f5f9;
+padding:15px;
+text-align:left;
+}
+
+.orders-table td{
+padding:15px;
+border-bottom:1px solid #eee;
+}
+
+.status{
+padding:4px 10px;
+border-radius:10px;
+font-size:13px;
+}
+
+.Pending{
+background:#fff3cd;
+}
+
+.Delivered{
+background:#d4edda;
+}
+
+.Cancelled{
+background:#f8d7da;
+}
+
+.btn{
+padding:5px 10px;
+border-radius:5px;
+text-decoration:none;
+font-size:13px;
+}
+
+.details{
+background:#e3f2fd;
+color:#1976d2;
+}
+
+.cancel{
+background:#ffebee;
+color:#c62828;
+}
+
+</style>
+
+{% endblock %}

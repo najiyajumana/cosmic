@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="profile-page">
+
+<h1 class="profile-title">My Profile</h1>
+
+
+<div class="profile-card">
+
+<div class="profile-avatar">
+{{ user.first_name|slice:":1" }}{{ user.last_name|slice:":1" }}
+</div>
+
+<div class="profile-info">
+
+<h2>{{ user.first_name }} {{ user.last_name }}</h2>
+
+<p class="email">{{ user.email }}</p>
+
+<div class="profile-buttons">
+
+<a href="{% url 'edit_profile' %}" class="edit-profile-btn">
+Edit Profile
+</a>
+
+<a href="{% url 'wallet' %}" class="wallet-btn">
+My Wallet
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<div class="address-section">
+
+<div class="address-header">
+
+<h2>My Addresses</h2>
+
+<a href="{% url 'add_address_profile' %}" class="add-btn">
+Add New Address
+</a>
+
+</div>
+
+
+{% for address in addresses %}
+
+<div class="address-card">
+
+<div class="address-info">
+
+<strong>{{ address.name }}</strong>
+
+<span class="tag">{{ address.address_type }}</span>
+
+<p>
+{{ address.address_line }},
+{{ address.city }},
+{{ address.pincode }}
+</p>
+
+<p>Phone : {{ address.phone }}</p>
+
+</div>
+
+<div class="address-actions">
+
+<a href="{% url 'edit_address' address.id %}" class="edit">Edit</a>
+
+<a href="{% url 'delete_address' address.id %}" class="delete">Delete</a>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<p>No addresses saved yet.</p>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+
+
+<style>
+
+.profile-page{
+background:#efe6db;
+min-height:100vh;
+padding:60px;
+}
+
+.profile-title{
+text-align:center;
+font-size:40px;
+margin-bottom:40px;
+font-weight:600;
+}
+
+.profile-card{
+background:white;
+max-width:900px;
+margin:auto;
+padding:35px;
+border-radius:20px;
+display:flex;
+align-items:center;
+gap:25px;
+box-shadow:0 6px 20px rgba(0,0,0,0.05);
+}
+
+.profile-avatar{
+width:80px;
+height:80px;
+border-radius:50%;
+background:#ddd;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+font-weight:bold;
+}
+
+.profile-info h2{
+margin-bottom:5px;
+}
+
+.email{
+color:#666;
+margin-bottom:15px;
+}
+
+.profile-buttons{
+display:flex;
+gap:10px;
+}
+
+
+
+.edit-profile-btn{
+border:1px solid #333;
+padding:8px 18px;
+border-radius:20px;
+text-decoration:none;
+color:#333;
+font-size:14px;
+transition:0.3s;
+}
+
+.edit-profile-btn:hover{
+background:#333;
+color:white;
+}
+
+
+
+.wallet-btn{
+background:black;
+color:white;
+padding:8px 18px;
+border-radius:20px;
+text-decoration:none;
+font-size:14px;
+}
+
+.wallet-btn:hover{
+background:#444;
+}
+
+
+.address-section{
+max-width:900px;
+margin:50px auto;
+}
+
+.address-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.add-btn{
+background:black;
+color:white;
+padding:8px 18px;
+border-radius:20px;
+text-decoration:none;
+font-size:14px;
+}
+
+.address-card{
+background:white;
+padding:25px;
+border-radius:15px;
+margin-bottom:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 4px 12px rgba(0,0,0,0.05);
+}
+
+.address-info p{
+margin:5px 0;
+}
+
+.tag{
+background:#eee;
+padding:3px 10px;
+border-radius:8px;
+font-size:12px;
+margin-left:6px;
+}
+
+.address-actions a{
+margin-left:12px;
+text-decoration:none;
+font-size:14px;
+}
+
+.edit{
+color:#007bff;
+}
+
+.delete{
+color:red;
+}
+
+</style>
+
+{% endblock %}

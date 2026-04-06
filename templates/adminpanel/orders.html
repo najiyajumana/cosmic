@@ -1,0 +1,111 @@
+{% extends "adminpanel/base.html" %}
+
+{% block content %}
+
+<div class="orders-container">
+
+<div class="header">
+<h2>Order Management</h2>
+</div>
+
+<table class="orders-table">
+
+<thead>
+<tr>
+<th>Order ID</th>
+<th>User</th>
+<th>Date</th>
+<th>Total Amount</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for order in orders %}
+
+<tr>
+<td>#{{ order.id }}</td>
+
+<td>{{ order.user }}</td>
+
+<td>{{ order.created_at|date:"F d, Y" }}</td>
+
+<td>₹{{ order.total_price }}</td>
+
+<td>
+
+<form method="POST" action="{% url 'update_order_status' order.id %}">
+{% csrf_token %}
+
+<select name="status" class="status-dropdown" onchange="this.form.submit()">
+
+<option value="Pending" {% if order.status == "Pending" %}selected{% endif %}>Pending</option>
+
+<option value="Processing" {% if order.status == "Processing" %}selected{% endif %}>Processing</option>
+
+<option value="Shipped" {% if order.status == "Shipped" %}selected{% endif %}>Shipped</option>
+
+<option value="Delivered" {% if order.status == "Delivered" %}selected{% endif %}>Delivered</option>
+
+<option value="Cancelled" {% if order.status == "Cancelled" %}selected{% endif %}>Cancelled</option>
+
+</select>
+
+</form>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+<style>
+
+.orders-container{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 3px 10px rgba(0,0,0,0.08);
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.orders-table{
+width:100%;
+border-collapse:collapse;
+}
+
+.orders-table th{
+background:#f4f4f4;
+padding:14px;
+text-align:left;
+}
+
+.orders-table td{
+padding:14px;
+border-bottom:1px solid #eee;
+}
+
+.status-dropdown{
+padding:6px 10px;
+border-radius:6px;
+border:1px solid #ccc;
+font-size:13px;
+cursor:pointer;
+}
+
+</style>
+
+{% endblock %}

@@ -1,0 +1,202 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+
+.payment-container{
+display:flex;
+justify-content:center;
+padding:60px 0;
+background:#efe4d8;
+min-height:80vh;
+}
+
+.payment-card{
+width:520px;
+background:white;
+padding:40px;
+border-radius:20px;
+box-shadow:0 6px 20px rgba(0,0,0,0.08);
+}
+
+.payment-title{
+text-align:center;
+font-size:28px;
+font-weight:600;
+margin-bottom:30px;
+}
+
+.order-summary{
+background:#f5f5f5;
+padding:20px;
+border-radius:12px;
+margin-bottom:25px;
+}
+
+.summary-row{
+display:flex;
+justify-content:space-between;
+margin-bottom:10px;
+}
+
+.total{
+font-size:18px;
+font-weight:600;
+margin-top:10px;
+}
+
+.payment-method{
+margin-top:20px;
+}
+
+.payment-option{
+border:1px solid #ddd;
+border-radius:12px;
+padding:18px;
+margin-bottom:15px;
+display:flex;
+gap:12px;
+cursor:pointer;
+align-items:center;
+}
+
+.payment-option input{
+margin-top:5px;
+}
+
+.payment-option:hover{
+border-color:#333;
+}
+
+.confirm-btn{
+width:100%;
+padding:14px;
+background:#333;
+color:white;
+border:none;
+border-radius:30px;
+font-size:16px;
+cursor:pointer;
+margin-top:20px;
+}
+
+.confirm-btn:hover{
+background:black;
+}
+
+.secure{
+text-align:center;
+margin-top:15px;
+color:#666;
+font-size:14px;
+}
+
+</style>
+
+
+<div class="payment-container">
+
+<div class="payment-card">
+
+<div class="payment-title">Payment</div>
+
+
+{% if coupon %}
+<p style="color:green; font-weight:600;">
+Coupon Applied: {{ coupon.code }}
+</p>
+{% endif %}
+
+
+
+<div class="order-summary">
+
+<div class="summary-row">
+<span>Number of Items</span>
+<span>{{ cart_items|length }}</span>
+</div>
+
+<hr>
+
+<div class="summary-row">
+<span>Subtotal</span>
+<span>₹{{ subtotal }}</span>
+</div>
+
+{% if coupon %}
+<div class="summary-row">
+<span>Coupon ({{ coupon.code }})</span>
+<span style="color:green;">- ₹{{ discount }}</span>
+</div>
+{% endif %}
+
+<hr>
+
+<div class="summary-row total">
+<span>Total Payable</span>
+<span>₹{{ total }}</span>
+</div>
+
+</div>
+
+
+
+
+<form method="POST" action="{% url 'place_order' %}">
+{% csrf_token %}
+
+<div class="payment-method">
+
+<h3>Choose Payment Method</h3>
+
+
+<label class="payment-option">
+<input type="radio" name="payment_method" value="cod" checked>
+<div>
+<strong>Cash on Delivery (COD)</strong>
+<p>Pay when your order arrives.</p>
+</div>
+</label>
+
+
+<label class="payment-option">
+<input type="radio" name="payment_method" value="online">
+<div>
+<strong>Online Payment</strong>
+<p>Credit Card / Debit Card</p>
+</div>
+</label>
+
+
+<label class="payment-option">
+<input type="radio" name="payment_method" value="wallet"
+{% if wallet.balance < total %}disabled{% endif %}>
+<div>
+<strong>Wallet Payment</strong>
+<p>Available Balance: ₹{{ wallet.balance }}</p>
+
+{% if wallet.balance < total %}
+<p style="color:red;">Insufficient balance</p>
+{% endif %}
+
+</div>
+</label>
+
+</div>
+
+
+<input type="hidden" name="address" value="{{ address_id }}">
+
+<button type="submit" class="confirm-btn">
+Confirm Payment
+</button>
+
+</form>
+
+
+
+</div>
+
+</div>
+
+{% endblock %}

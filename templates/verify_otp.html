@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cosmiq – OTP Verification</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffe4ec, #fdfbfb);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .cosmiq-card {
+            background: white;
+            padding: 40px;
+            width: 380px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 15px;
+            border-radius: 30px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+            text-align: center;
+            letter-spacing: 4px;
+            font-weight: bold;
+            outline: none;
+        }
+
+        .cosmiq-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #ff4d6d, #ff758f);
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .timer {
+            color: #ff4d6d;
+            font-weight: bold;
+            font-size: 26px;
+            margin: 15px 0;
+        }
+
+        .error-msg {
+            color: #ff2e63;
+            background: #ffe5ec;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .resend-btn {
+            background: none;
+            border: none;
+            color: #ff4d6d;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .resend-btn:disabled {
+            color: #aaa;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="cosmiq-card">
+
+    <h2>OTP Verification</h2>
+
+    {% if error %}
+        <div class="error-msg">{{ error }}</div>
+    {% endif %}
+
+    <div id="timer" class="timer"></div>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input 
+            type="text" 
+            name="otp" 
+            placeholder="Enter OTP" 
+            class="input-field"
+            maxlength="6"
+            pattern="\d{6}"
+            required
+        >
+        <button type="submit" class="cosmiq-btn">
+            Verify OTP
+        </button>
+    </form>
+
+    
+    <form method="POST" action="{% url 'resend_otp' %}">
+        {% csrf_token %}
+        <button type="submit" class="resend-btn" id="resendBtn" disabled>
+            Resend OTP
+        </button>
+    </form>
+
+</div>
+
+<script>
+    const expiryTime = {{expiry_timestamp|default:'null'}};
+    const timerElement = document.getElementById("timer");
+    const resendBtn = document.getElementById("resendBtn");
+
+    
+    resendBtn.disabled = false;
+
+    function updateTimer() {
+
+        
+        if (!expiryTime) {
+            resendBtn.disabled = false;
+            return;
+        }
+
+        const now = new Date().getTime();
+        let distance = expiryTime - now;
+
+        
+        if (distance <= 0) {
+            timerElement.innerHTML = "00:00 ❌";
+            resendBtn.disabled = false;
+
+            
+            setTimeout(updateTimer, 1000);
+            return;
+        }
+
+        const minutes = Math.floor(distance / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        timerElement.innerHTML =
+            String(minutes).padStart(2, '0') + ":" +
+            String(seconds).padStart(2, '0');
+
+        setTimeout(updateTimer, 1000);
+    }
+
+    updateTimer();
+</script>
+
+</body>
+</html>

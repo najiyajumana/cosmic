@@ -1,0 +1,144 @@
+{% extends "adminpanel/base.html" %}
+
+{% block content %}
+
+<div class="category-container">
+
+<div class="header">
+
+<h2>Manage Categories</h2>
+
+<a href="{% url 'add_category' %}" class="add-btn">Add Category</a>
+
+</div>
+
+
+<table class="category-table">
+
+<thead>
+
+<tr>
+<th>Image</th>
+<th>Name</th>
+<th>Description</th>
+<th>Actions</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for category in categories %}
+
+<tr>
+
+<td>
+<img src="{{ category.image.url }}" class="category-img">
+</td>
+
+<td>{{ category.name }}</td>
+
+<td>{{ category.description }}</td>
+
+<td class="actions">
+
+<a href="{% url 'edit_category' category.id %}" class="edit">Edit</a>
+
+<a href="{% url 'delete_category' category.id %}" class="delete">Delete</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+
+<style>
+
+.category-container{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.add-btn{
+background:#111;
+color:white;
+padding:10px 16px;
+text-decoration:none;
+border-radius:6px;
+font-size:14px;
+}
+
+.add-btn:hover{
+background:#333;
+}
+
+.category-table{
+width:100%;
+border-collapse:collapse;
+}
+
+.category-table th{
+background:#f4f4f4;
+padding:14px;
+text-align:left;
+}
+
+.category-table td{
+padding:14px;
+border-bottom:1px solid #eee;
+}
+
+.category-img{
+width:60px;
+height:60px;
+object-fit:cover;
+border-radius:6px;
+}
+
+.actions a{
+padding:6px 12px;
+border-radius:20px;
+font-size:12px;
+text-decoration:none;
+margin-right:5px;
+}
+
+.edit{
+border:1px solid #333;
+color:#333;
+}
+
+.delete{
+border:1px solid red;
+color:red;
+}
+
+.edit:hover{
+background:#333;
+color:white;
+}
+
+.delete:hover{
+background:red;
+color:white;
+}
+
+</style>
+
+{% endblock %}

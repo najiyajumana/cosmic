@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="address-form">
+
+<h2>Add New Address</h2>
+
+<form method="POST">
+{% csrf_token %}
+
+<input type="text" name="name" placeholder="Full Name" required>
+
+<!-- ✅ PHONE VALIDATION -->
+<input type="tel" name="phone"
+       placeholder="Enter 10 digit phone number"
+       pattern="[6-9]{1}[0-9]{9}" maxlength="10" required>
+
+<textarea name="address_line" placeholder="Address Line" required></textarea>
+
+<input type="text" name="city" placeholder="City" required>
+
+<!-- ✅ PINCODE VALIDATION -->
+<input type="text" name="pincode"
+       placeholder="Pincode"
+       pattern="[0-9]{6}" maxlength="6" required>
+
+<select name="address_type">
+<option value="Home">Home</option>
+<option value="Shop">Shop</option>
+</select>
+
+<button type="submit">Save Address</button>
+
+</form>
+
+</div>
+
+<style>
+
+.address-form{
+max-width:500px;
+margin:80px auto;
+background:white;
+padding:40px;
+border-radius:15px;
+box-shadow:0 6px 20px rgba(0,0,0,0.08);
+}
+
+.address-form input,
+.address-form textarea,
+.address-form select{
+width:100%;
+padding:10px;
+margin-bottom:15px;
+border:1px solid #ddd;
+border-radius:8px;
+}
+
+.address-form button{
+background:black;
+color:white;
+padding:10px 20px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+}
+
+</style>
+
+{% endblock %}

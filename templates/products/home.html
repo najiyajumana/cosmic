@@ -1,0 +1,294 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+
+<section class="hero">
+
+<div class="hero-left">
+
+<span class="badge">NEW COLLECTION 2026</span>
+
+<h1>
+Glow Your <br>
+Natural Beauty <br>
+with <span>Cosmiq</span>
+</h1>
+
+<p>
+Premium Makeup, Skincare & Haircare products crafted
+to enhance your everyday beauty.
+</p>
+
+<div class="hero-buttons">
+
+<a href="{% url 'products' %}" class="shop-btn">
+Shop Now
+</a>
+
+<a href="{% url 'categories' %}" class="explore-btn">
+Explore Categories
+</a>
+
+</div>
+
+</div>
+
+
+<div class="hero-right">
+
+<img src="{% static 'cosmiqq.jpeg' %}" class="hero-img">
+
+</div>
+
+</section>
+
+
+
+
+
+<section class="category-section">
+
+<h2>Shop by Category</h2>
+
+<div class="category-grid">
+
+{% for category in categories %}
+
+<div class="category-card">
+
+<img src="{{ category.image.url }}">
+
+<h3>{{ category.name }}</h3>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</section>
+
+
+
+
+
+<section class="product-section">
+
+<h2>Featured Products</h2>
+
+<div class="product-grid">
+
+{% for product in products %}
+
+<div class="product-card">
+
+<img src="{{ product.image.url }}">
+
+<h4>{{ product.name }}</h4>
+
+<p class="price">₹{{ product.price }}</p>
+
+
+<div class="product-actions">
+
+
+<a href="{% url 'add_to_wishlist' product.id %}" class="wishlist-btn">
+
+{% if product.id in wishlist_products %}
+    <span style="color:#ff4d6d;">❤️</span>
+{% else %}
+    <span>🤍</span>
+{% endif %}
+
+</a>
+
+<a href="{% url 'add_to_cart' product.id %}" class="cart-btn">
+🛒 Add to Cart
+</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</section>
+
+
+
+<style>
+
+.hero{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:80px 60px;
+background:#faf7f8;
+}
+
+.hero-left{
+max-width:500px;
+}
+
+.hero-right{
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.badge{
+background:#ffe4ec;
+padding:6px 14px;
+border-radius:20px;
+font-size:13px;
+color:#ff4d6d;
+}
+
+.hero h1{
+font-size:50px;
+margin:20px 0;
+}
+
+.hero span{
+color:#ff4d6d;
+}
+
+.hero p{
+color:#666;
+margin-bottom:25px;
+}
+
+.hero-buttons{
+display:flex;
+gap:15px;
+}
+
+.shop-btn{
+background:#111;
+color:white;
+padding:12px 25px;
+border-radius:25px;
+text-decoration:none;
+}
+
+.explore-btn{
+border:1px solid #ddd;
+padding:12px 25px;
+border-radius:25px;
+text-decoration:none;
+color:#333;
+}
+
+.hero-img{
+width:540px;
+border-radius:25px;
+box-shadow:0 20px 45px rgba(0,0,0,0.15);
+transition:transform 0.5s ease;
+}
+
+.hero-img:hover{
+transform:scale(1.05);
+}
+
+.category-section{
+padding:60px;
+text-align:center;
+}
+
+.category-grid{
+display:flex;
+gap:30px;
+margin-top:30px;
+}
+
+.category-card{
+flex:1;
+background:white;
+border-radius:18px;
+box-shadow:0 10px 25px rgba(0,0,0,0.05);
+padding:20px;
+transition:.3s;
+}
+
+.category-card:hover{
+transform:translateY(-6px);
+}
+
+.category-card img{
+width:100%;
+border-radius:12px;
+height:180px;
+object-fit:cover;
+}
+
+.product-section{
+padding:60px;
+background:#fafafa;
+}
+
+.product-grid{
+display:flex;
+gap:25px;
+margin-top:30px;
+}
+
+.product-card{
+flex:1;
+background:white;
+padding:20px;
+border-radius:18px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.05);
+}
+
+.product-card img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:12px;
+}
+
+.price{
+color:#ff4d6d;
+font-weight:bold;
+}
+
+.product-actions{
+display:flex;
+justify-content:center;
+gap:10px;
+margin-top:10px;
+}
+
+.wishlist-btn{
+width:40px;
+height:40px;
+display:flex;
+align-items:center;
+justify-content:center;
+border:1px solid #ddd;
+border-radius:50%;
+text-decoration:none;
+font-size:18px;
+background:white;
+}
+
+.cart-btn{
+background:#222;
+color:white;
+padding:8px 18px;
+border-radius:20px;
+text-decoration:none;
+font-size:14px;
+}
+
+.cart-btn:hover{
+background:black;
+}
+
+</style>
+
+{% endblock %}

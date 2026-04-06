@@ -1,0 +1,282 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="product-detail">
+
+<div class="detail-container">
+
+<div class="detail-image">
+<img src="{{ product.image.url }}">
+</div>
+
+<div class="detail-info">
+
+<h1>{{ product.name }}</h1>
+
+<p class="price">₹{{ product.price }}</p>
+
+{% if product.stock > 0 %}
+<p class="stock">In Stock ({{ product.stock }} available)</p>
+{% else %}
+<p class="out-stock">Out of Stock</p>
+{% endif %}
+
+<div class="action-row">
+
+<div class="quantity-box">
+<button onclick="decrease()">−</button>
+<input type="text" id="qty" value="1">
+<button onclick="increase()">+</button>
+</div>
+
+{% if product.stock > 0 %}
+<a href="{% url 'add_to_cart' product.id %}" class="cart-btn">
+Add to Cart
+</a>
+{% else %}
+<button class="cart-btn disabled" disabled>
+Out of Stock
+</button>
+{% endif %}
+
+<a href="{% url 'add_to_wishlist' product.id %}" class="wishlist-btn">
+♡
+</a>
+
+</div>
+
+<hr>
+
+<div class="tabs">
+
+<div class="tab-buttons">
+<button class="tab active" onclick="openTab(event,'desc')">Description</button>
+<button class="tab" onclick="openTab(event,'ing')">Ingredients</button>
+<button class="tab" onclick="openTab(event,'use')">How to Use</button>
+</div>
+
+
+<div class="tab-content active" id="desc">
+<p>{{ product.description|default:"No description available" }}</p>
+</div>
+
+
+<div class="tab-content" id="ing">
+<p>{{ product.ingredients|default:"No ingredients available" }}</p>
+</div>
+
+
+<div class="tab-content" id="use">
+<p>{{ product.how_to_use|default:"No instructions available" }}</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.detail-container{
+display:flex;
+gap:60px;
+margin-top:50px;
+}
+
+.detail-image img{
+width:420px;
+border-radius:25px;
+}
+
+.detail-info{
+flex:1;
+}
+
+.detail-info h1{
+font-size:34px;
+margin-bottom:15px;
+}
+
+.price{
+font-size:26px;
+font-weight:bold;
+color:#ff4d6d;
+margin-bottom:10px;
+}
+
+.stock{
+color:green;
+font-weight:600;
+margin-bottom:20px;
+}
+
+.out-stock{
+color:red;
+font-weight:600;
+margin-bottom:20px;
+}
+
+.action-row{
+display:flex;
+align-items:center;
+gap:15px;
+margin-bottom:30px;
+}
+
+.quantity-box{
+display:flex;
+align-items:center;
+border:1px solid #ddd;
+border-radius:30px;
+padding:5px 15px;
+}
+
+.quantity-box button{
+border:none;
+background:none;
+font-size:20px;
+cursor:pointer;
+}
+
+.quantity-box input{
+width:30px;
+text-align:center;
+border:none;
+font-size:16px;
+background:none;
+}
+
+.cart-btn{
+background:#222;
+color:white;
+padding:14px 40px;
+border-radius:40px;
+cursor:pointer;
+transition:0.3s;
+text-decoration:none;
+display:inline-flex;
+align-items:center;
+gap:8px;
+}
+
+.cart-btn:hover{
+background:black;
+}
+
+.cart-btn.disabled{
+background:#999;
+cursor:not-allowed;
+}
+
+.wishlist-btn{
+width:50px;
+height:50px;
+border-radius:50%;
+border:1px solid #ddd;
+background:white;
+font-size:20px;
+display:flex;
+align-items:center;
+justify-content:center;
+text-decoration:none;
+color:#333;
+transition:0.3s;
+}
+
+.wishlist-btn:hover{
+background:#ffe4ec;
+color:#ff4d6d;
+}
+
+.tabs{
+margin-top:20px;
+}
+
+.tab-buttons{
+display:flex;
+gap:30px;
+border-bottom:1px solid #ddd;
+margin-bottom:20px;
+}
+
+.tab{
+background:none;
+border:none;
+font-size:16px;
+padding-bottom:10px;
+cursor:pointer;
+color:#777;
+}
+
+.tab.active{
+color:black;
+border-bottom:2px solid #ff4d6d;
+}
+
+.tab-content{
+display:none;
+color:#666;
+line-height:1.7;
+}
+
+.tab-content.active{
+display:block;
+}
+
+hr{
+border:none;
+border-top:1px solid #eee;
+margin:30px 0;
+}
+
+@media(max-width:900px){
+.detail-container{
+flex-direction:column;
+}
+.detail-image img{
+width:100%;
+}
+}
+
+</style>
+
+<script>
+
+var maxStock = parseInt("{{ product.stock }}");
+
+function increase(){
+var qty = document.getElementById("qty");
+if(parseInt(qty.value) < maxStock){
+qty.value = parseInt(qty.value) + 1;
+}
+}
+
+function decrease(){
+var qty = document.getElementById("qty");
+if(parseInt(qty.value) > 1){
+qty.value = parseInt(qty.value) - 1;
+}
+}
+
+function openTab(evt,tabId){
+var tabs=document.querySelectorAll(".tab");
+var contents=document.querySelectorAll(".tab-content");
+
+tabs.forEach(function(tab){
+tab.classList.remove("active");
+});
+
+contents.forEach(function(content){
+content.classList.remove("active");
+});
+
+evt.currentTarget.classList.add("active");
+document.getElementById(tabId).classList.add("active");
+}
+
+</script>
+
+{% endblock %}

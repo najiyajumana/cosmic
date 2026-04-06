@@ -1,0 +1,72 @@
+{% extends "adminpanel/base.html" %}
+
+{% block content %}
+
+<div class="form-container">
+
+<h2>Add Coupon</h2>
+
+<form method="POST">
+{% csrf_token %}
+
+<label>Coupon Code</label>
+<input type="text" name="code" required>
+
+<label>Discount (%)</label>
+<input type="number" name="discount" required>
+
+<label>Minimum Amount</label>
+<input type="number" name="min_amount" step="0.01" value="0">
+
+<label>Start Date</label>
+<input type="date" name="valid_from" required>
+
+<label>Expiry Date</label>
+<input type="date" name="valid_to" required>
+
+<button type="submit">Add Coupon</button>
+
+</form>
+
+</div>
+
+<style>
+
+.form-container{
+background:white;
+padding:30px;
+max-width:450px;
+border-radius:12px;
+box-shadow:0 4px 15px rgba(0,0,0,0.1);
+}
+
+label{
+font-weight:500;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:8px 0 15px;
+border:1px solid #ccc;
+border-radius:6px;
+}
+
+button{
+background:#111;
+color:white;
+padding:12px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+width:100%;
+font-size:15px;
+}
+
+button:hover{
+background:#333;
+}
+
+</style>
+
+{% endblock %}

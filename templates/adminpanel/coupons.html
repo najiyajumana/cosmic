@@ -1,0 +1,210 @@
+ {% extends "adminpanel/base.html" %}
+
+    {% block content %}
+
+    <div class="coupon-container">
+
+
+    <div class="header">
+        <h2>Coupon Management</h2>
+        <a href="{% url 'add_coupon' %}" class="add-btn">+ Add Coupon</a>
+    </div>
+
+
+    <table>
+
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Code</th>
+        <th>Discount</th>
+        <th>Min</th>
+        <th>Start</th>
+        <th>Expiry</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+
+    <tbody>
+
+    {% for coupon in coupons %}
+
+    <tr>
+        <td>{{ coupon.id }}</td>
+
+        <td><strong>{{ coupon.code }}</strong></td>
+
+        <td>{{ coupon.discount }}%</td>
+
+        <td>₹{{ coupon.min_amount }}</td>
+
+        <td>{{ coupon.valid_from|date:"M d, Y" }}</td>
+
+        <td>{{ coupon.valid_to|date:"M d, Y" }}</td>
+
+        <td>
+            {% if coupon.active %}
+            <span class="badge active">Active</span>
+            {% else %}
+            <span class="badge inactive">Inactive</span>
+            {% endif %}
+        </td>
+
+        <td class="actions">
+
+            <a href="{% url 'toggle_coupon' coupon.id %}" class="toggle-btn">
+                {% if coupon.active %}Deactivate{% else %}Activate{% endif %}
+            </a>
+
+            <a href="{% url 'edit_coupon' coupon.id %}" class="edit-btn">
+                Edit
+            </a>
+
+            <a href="{% url 'delete_coupon' coupon.id %}"
+            onclick="return confirm('Delete this coupon?')"
+            class="delete-btn">
+            Delete
+            </a>
+
+        </td>
+    </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+    </table>
+
+    </div>
+
+
+    <style>
+
+
+    .coupon-container{
+        background:white;
+        padding:30px;
+        border-radius:12px;
+        box-shadow:0 4px 20px rgba(0,0,0,0.08);
+    }
+
+
+    .header{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        margin-bottom:20px;
+    }
+
+    .header h2{
+        margin:0;
+        font-size:22px;
+    }
+
+
+    .add-btn{
+        background:#111;
+        color:white;
+        padding:10px 16px;
+        border-radius:8px;
+        text-decoration:none;
+        font-weight:600;
+        transition:0.3s;
+    }
+
+    .add-btn:hover{
+        background:#000;
+    }
+
+
+    table{
+        width:100%;
+        border-collapse:collapse;
+    }
+
+    th{
+        background:#f5f5f5;
+        padding:14px;
+        text-align:left;
+        font-size:14px;
+    }
+
+    td{
+        padding:14px;
+        border-bottom:1px solid #eee;
+        font-size:14px;
+    }
+
+
+    tr:hover{
+        background:#fafafa;
+    }
+
+
+    .badge{
+        padding:6px 14px;
+        border-radius:20px;
+        font-size:12px;
+        font-weight:600;
+    }
+
+
+    .active{
+        background:#d1fae5;
+        color:#065f46;
+    }
+
+
+    .inactive{
+        background:#fee2e2;
+        color:#991b1b;
+    }
+
+
+    .actions{
+        display:flex;
+        gap:10px;
+        align-items:center;
+    }
+
+
+    .toggle-btn{
+        background:#222;
+        color:white;
+        padding:6px 12px;
+        border-radius:20px;
+        font-size:12px;
+        text-decoration:none;
+        transition:0.3s;
+    }
+
+    .toggle-btn:hover{
+        background:black;
+    }
+
+
+    .edit-btn{
+        color:#2563eb;
+        text-decoration:none;
+        font-weight:500;
+    }
+
+    .edit-btn:hover{
+        text-decoration:underline;
+    }
+
+
+    .delete-btn{
+        color:red;
+        text-decoration:none;
+        font-weight:500;
+    }
+
+    .delete-btn:hover{
+        text-decoration:underline;
+    }
+
+    </style>
+
+    {% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div style="display:flex;justify-content:center;align-items:center;height:80vh;background:#f6f6f6;">
+
+<div style="background:white;padding:40px;border-radius:12px;text-align:center;width:420px;box-shadow:0 5px 20px rgba(0,0,0,0.1);">
+
+<div style="font-size:50px;color:green;">✔</div>
+
+<h2>Payment Successful</h2>
+
+<p>Your payment has been completed successfully.</p>
+
+<p><strong>Order ID:</strong> #CMQ{{ order.id }}</p>
+
+<div style="margin-top:25px;">
+
+<a href="{% url 'my_orders' %}" 
+style="background:#333;color:white;padding:10px 20px;border-radius:25px;text-decoration:none;">
+View Orders
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

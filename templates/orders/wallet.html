@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="wallet-page">
+
+<h1 class="wallet-title">My Wallet</h1>
+
+
+
+<div class="wallet-card">
+
+<h3>Wallet Balance</h3>
+
+<h1 class="balance">
+₹{% if wallet.balance %}{{ wallet.balance }}{% else %}0.00{% endif %}
+</h1>
+
+<p class="wallet-note">Use wallet balance for faster checkout</p>
+
+</div>
+
+
+
+
+<div class="transaction-section">
+
+<h2 class="transaction-title">Transaction History</h2>
+
+{% for t in transactions %}
+
+<div class="transaction-card">
+
+<div class="transaction-info">
+
+<p class="description">{{ t.description }}</p>
+
+<span class="date">{{ t.created_at|date:"d M Y , h:i A" }}</span>
+
+</div>
+
+<div class="transaction-amount">
+
+{% if t.transaction_type == "credit" %}
+
+<span class="credit">+ ₹{{ t.amount }}</span>
+
+{% else %}
+
+<span class="debit">- ₹{{ t.amount }}</span>
+
+{% endif %}
+
+</div>
+
+</div>
+
+{% empty %}
+
+<div class="empty-wallet">
+<i class="fa-solid fa-wallet"></i>
+<p>No transactions yet</p>
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+
+
+<style>
+
+.wallet-page{
+background:#efe6db;
+min-height:100vh;
+padding:60px;
+}
+
+.wallet-title{
+text-align:center;
+font-size:40px;
+margin-bottom:40px;
+font-weight:600;
+}
+
+
+
+.wallet-card{
+background:white;
+max-width:500px;
+margin:auto;
+padding:40px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 6px 20px rgba(0,0,0,0.05);
+margin-bottom:50px;
+transition:0.3s;
+}
+
+.wallet-card:hover{
+transform:translateY(-5px);
+}
+
+.wallet-card h3{
+color:#666;
+margin-bottom:10px;
+}
+
+.balance{
+font-size:42px;
+font-weight:700;
+color:#2e7d32;
+margin-bottom:5px;
+}
+
+.wallet-note{
+font-size:13px;
+color:#888;
+}
+
+
+
+.transaction-section{
+max-width:900px;
+margin:auto;
+}
+
+.transaction-title{
+margin-bottom:20px;
+}
+
+.transaction-card{
+background:white;
+padding:20px;
+border-radius:15px;
+margin-bottom:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 4px 12px rgba(0,0,0,0.05);
+transition:0.2s;
+}
+
+.transaction-card:hover{
+transform:scale(1.02);
+}
+
+.description{
+font-weight:500;
+}
+
+.date{
+font-size:12px;
+color:#777;
+}
+
+.credit{
+color:#2e7d32;
+font-weight:600;
+font-size:16px;
+}
+
+.debit{
+color:#e53935;
+font-weight:600;
+font-size:16px;
+}
+
+
+
+.empty-wallet{
+text-align:center;
+padding:40px;
+color:#777;
+}
+
+.empty-wallet i{
+font-size:40px;
+margin-bottom:10px;
+color:#bbb;
+}
+
+</style>
+
+{% endblock %}

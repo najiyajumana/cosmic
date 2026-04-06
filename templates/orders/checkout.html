@@ -1,0 +1,367 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="checkout-page">
+
+<div class="checkout-container">
+
+<div class="checkout-form">
+
+<div class="checkout-left">
+
+<h2>Saved Addresses</h2>
+
+{% for address in addresses %}
+
+<form method="POST" action="{% url 'payment' %}">
+{% csrf_token %}
+
+<div class="address-card">
+
+<input type="hidden" name="address" value="{{ address.id }}">
+
+<div class="address-details">
+
+<h3>
+{{ address.name }}
+<span class="type">{{ address.address_type }}</span>
+</h3>
+
+<p>
+{{ address.address_line }},
+{{ address.city }},
+{{ address.pincode }}
+</p>
+
+<p>Phone : {{ address.phone }}</p>
+
+</div>
+
+<button type="submit" class="select-btn">
+Deliver Here
+</button>
+
+</div>
+
+</form>
+
+{% empty %}
+<p>No saved addresses yet.</p>
+{% endfor %}
+
+<hr style="margin:30px 0;">
+
+<h2>Add New Address</h2>
+
+<form method="POST" action="{% url 'add_address' %}">
+{% csrf_token %}
+
+<input type="text" name="name" placeholder="Full Name" required>
+
+<input type="tel" name="phone" placeholder="Enter 10 digit phone number"
+pattern="[6-9]{1}[0-9]{9}" maxlength="10" required>
+
+<textarea name="address_line" placeholder="Address Line" required></textarea>
+
+<input type="text" name="city" placeholder="City" required>
+
+<input type="text" name="pincode" placeholder="Pincode"
+pattern="[0-9]{6}" maxlength="6" required>
+
+<select name="address_type">
+<option value="Home">Home</option>
+<option value="Shop">Shop</option>
+</select>
+
+<button type="submit" class="save-btn">
+Save Address
+</button>
+
+</form>
+
+</div>
+
+
+
+<div class="checkout-right">
+
+<h2>Order Summary</h2>
+
+{% for item in cart_items %}
+
+<div class="summary-item">
+
+<div>
+<strong>{{ item.product.name }}</strong>
+<p>Qty : {{ item.quantity }}</p>
+</div>
+
+<div>
+₹{{ item.total_price }}
+</div>
+
+</div>
+
+{% endfor %}
+
+<hr>
+
+
+{% if coupon %}
+<p class="applied-text">
+Applied: {{ coupon.code }}
+</p>
+
+<a href="{% url 'remove_coupon' %}" class="remove-btn">
+✖ Remove Coupon
+</a>
+{% endif %}
+
+<h3>Available Coupons</h3>
+
+{% for c in coupons %}
+
+<div class="coupon-card">
+
+<div class="coupon-info">
+<strong>{{ c.code }}</strong>
+<p>{{ c.discount }}% OFF</p>
+
+<small>
+Min: ₹{{ c.min_amount }}
+</small><br>
+
+
+{% if c.valid_from %}
+<small>
+Start: {{ c.valid_from|date:"M d, Y" }}
+</small><br>
+{% endif %}
+
+<small>
+Valid till: {{ c.valid_to|date:"M d, Y" }}
+</small>
+</div>
+
+{% if coupon and coupon.id == c.id %}
+
+<span class="applied">Applied ✔</span>
+
+{% elif subtotal < c.min_amount %}
+
+<span style="color:#aaa;">Min ₹{{ c.min_amount }}</span>
+
+{% else %}
+
+<a href="{% url 'apply_coupon' c.id %}" class="apply-btn">
+Apply
+</a>
+
+{% endif %}
+
+</div>
+
+{% endfor %}
+
+<hr>
+
+<div class="summary-row">
+<span>Subtotal</span>
+<span>₹{{ subtotal }}</span>
+</div>
+
+<div class="summary-row">
+<span>Shipping</span>
+<span class="free">Free</span>
+</div>
+
+<div class="summary-row">
+<span>Coupon Discount</span>
+
+{% if discount > 0 %}
+<span>- ₹{{ discount }}</span>
+{% else %}
+<span>₹0</span>
+{% endif %}
+
+</div>
+
+<hr>
+
+<div class="summary-total">
+<span>Total Payable</span>
+<span>₹{{ total }}</span>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.checkout-page{
+background:#f4efe9;
+padding:60px;
+}
+
+.checkout-container{
+max-width:1200px;
+margin:auto;
+}
+
+.checkout-form{
+display:flex;
+gap:40px;
+}
+
+.checkout-left{
+flex:2;
+background:white;
+padding:40px;
+border-radius:20px;
+}
+
+.checkout-left input,
+.checkout-left textarea,
+.checkout-left select{
+width:100%;
+padding:10px;
+margin-bottom:12px;
+border:1px solid #ddd;
+border-radius:8px;
+}
+
+.address-card{
+border:2px solid #eee;
+padding:20px;
+border-radius:12px;
+margin-bottom:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.address-card:hover{
+border-color:#ff6b81;
+}
+
+.address-details{
+max-width:70%;
+}
+
+.type{
+background:#eee;
+padding:4px 10px;
+border-radius:8px;
+font-size:13px;
+margin-left:10px;
+}
+
+.select-btn{
+background:#222;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:20px;
+cursor:pointer;
+}
+
+.checkout-right{
+flex:1;
+background:white;
+padding:30px;
+border-radius:20px;
+height:fit-content;
+}
+
+.summary-item{
+display:flex;
+justify-content:space-between;
+margin-bottom:15px;
+}
+
+.summary-row{
+display:flex;
+justify-content:space-between;
+margin-top:10px;
+}
+
+.summary-total{
+display:flex;
+justify-content:space-between;
+font-size:20px;
+font-weight:700;
+margin-top:20px;
+}
+
+.free{
+color:green;
+}
+
+.coupon-card{
+display:flex;
+justify-content:space-between;
+align-items:center;
+border:1px solid #eee;
+padding:12px;
+border-radius:10px;
+margin-bottom:10px;
+}
+
+.apply-btn{
+background:#222;
+color:white;
+padding:6px 16px;
+border-radius:20px;
+text-decoration:none;
+font-size:14px;
+}
+
+.applied{
+background:#d1fae5;
+color:#065f46;
+padding:6px 14px;
+border-radius:20px;
+font-size:13px;
+font-weight:600;
+}
+
+.remove-btn{
+display:inline-block;
+margin-top:8px;
+padding:6px 14px;
+background:#ffe5e5;
+color:#c0392b;
+border-radius:20px;
+font-size:13px;
+text-decoration:none;
+font-weight:600;
+transition:0.3s;
+}
+
+.remove-btn:hover{
+background:#ffcccc;
+color:#922b21;
+}
+
+.applied-text{
+color:green;
+font-weight:600;
+}
+
+.save-btn{
+background:#222;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:20px;
+cursor:pointer;
+}
+
+</style>
+
+{% endblock %}
