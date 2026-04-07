@@ -31,5 +31,7 @@ urlpatterns = [
     path('delete-coupon/<int:id>/', views.delete_coupon, name='delete_coupon'),
     path('toggle-coupon/<int:id>/', views.toggle_coupon, name='toggle_coupon'),
     path('edit-coupon/<int:id>/', views.edit_coupon, name='edit_coupon'),
+    
+    path("revenue/", views.revenue_management, name="revenue"),
 
 ]

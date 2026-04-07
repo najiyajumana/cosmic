@@ -2,7 +2,6 @@
 {% load static %}
 {% block content %}
 
-
 <section class="hero">
 
 <div class="hero-left">
@@ -34,19 +33,16 @@ Explore Categories
 
 </div>
 
-
 <div class="hero-right">
 
-<img src="{% static 'cosmiqq.jpeg' %}" class="hero-img">
+<!-- ✅ FIXED STATIC PATH -->
+<img src="{% static 'images/cosmiqq.jpeg' %}" class="hero-img">
 
 </div>
 
 </section>
 
-
-
-
-
+<!-- CATEGORY -->
 <section class="category-section">
 
 <h2>Shop by Category</h2>
@@ -57,7 +53,12 @@ Explore Categories
 
 <div class="category-card">
 
-<img src="{{ category.image.url }}">
+<!-- ✅ SAFE IMAGE -->
+{% if category.image %}
+    <img src="{{ category.image.url }}">
+{% else %}
+    <img src="{% static 'images/default.png' %}">
+{% endif %}
 
 <h3>{{ category.name }}</h3>
 
@@ -69,10 +70,7 @@ Explore Categories
 
 </section>
 
-
-
-
-
+<!-- PRODUCTS -->
 <section class="product-section">
 
 <h2>Featured Products</h2>
@@ -83,15 +81,18 @@ Explore Categories
 
 <div class="product-card">
 
-<img src="{{ product.image.url }}">
+<!-- ✅ SAFE IMAGE -->
+{% if product.image %}
+    <img src="{{ product.image.url }}">
+{% else %}
+    <img src="{% static 'images/default.png' %}">
+{% endif %}
 
 <h4>{{ product.name }}</h4>
 
 <p class="price">₹{{ product.price }}</p>
 
-
 <div class="product-actions">
-
 
 <a href="{% url 'add_to_wishlist' product.id %}" class="wishlist-btn">
 
@@ -116,8 +117,6 @@ Explore Categories
 </div>
 
 </section>
-
-
 
 <style>
 

@@ -225,12 +225,16 @@ def add_address(request):
 
     if request.method == "POST":
 
-        name = request.POST.get("name")
-        phone = request.POST.get("phone")
-        address_line = request.POST.get("address_line")
-        city = request.POST.get("city")
-        pincode = request.POST.get("pincode")
+        name = request.POST.get("name", "").strip()
+        phone = request.POST.get("phone", "").strip()
+        address_line = request.POST.get("address_line", "").strip()
+        city = request.POST.get("city", "").strip()
+        pincode = request.POST.get("pincode", "").strip()
         address_type = request.POST.get("address_type")
+
+        
+        if not name or not phone or not address_line or not city or not pincode:
+            return redirect("checkout")
 
         
         if not phone.isdigit() or len(phone) != 10:
@@ -254,8 +258,6 @@ def add_address(request):
 
 #---------place order-----------------
 
-from django.shortcuts import get_object_or_404, redirect
-from django.contrib.auth.decorators import login_required
 
 @login_required
 def place_order(request):
@@ -446,26 +448,36 @@ def stripe_success(request):
         city=address.city,
         pincode=address.pincode,
         total_price=subtotal,
-        payment_method="Stripe"
+        payment_method="Stripe",
+        status="Delivered"   
     )
 
+    
     for item in cart_items:
+
+        product = item.product
+
+        
+        product.stock -= item.quantity
+        product.save()
+
         OrderItem.objects.create(
             order=order,
-            product=item.product,
+            product=product,
             quantity=item.quantity,
-            price=item.product.price
+            price=product.price
         )
 
+    
     cart_items.delete()
 
+    
     request.session["address_id"] = None
     request.session["stripe_total"] = None
 
     return render(request, "orders/payment_success.html", {
         "order": order
     })
-
 
 # ================= ORDER SUCCESS =================
 @login_required
@@ -543,14 +555,43 @@ def edit_address(request, address_id):
 
     if request.method == "POST":
 
-        address.name = request.POST.get("name")
-        address.phone = request.POST.get("phone")
-        address.address_line = request.POST.get("address_line")
-        address.city = request.POST.get("city")
-        address.pincode = request.POST.get("pincode")
-        address.address_type = request.POST.get("address_type")
+        name = request.POST.get("name", "").strip()
+        phone = request.POST.get("phone", "").strip()
+        address_line = request.POST.get("address_line", "").strip()
+        city = request.POST.get("city", "").strip()
+        pincode = request.POST.get("pincode", "").strip()
+        address_type = request.POST.get("address_type")
+
+        # ✅ EMPTY VALIDATION
+        if not name or not phone or not address_line or not city or not pincode:
+            from django.contrib import messages
+            messages.error(request, "All fields are required")
+            return redirect("profile")
+
+        # ✅ PHONE VALIDATION
+        if not phone.isdigit() or len(phone) != 10:
+            from django.contrib import messages
+            messages.error(request, "Invalid phone number")
+            return redirect("profile")
+
+        # ✅ PINCODE VALIDATION
+        if not pincode.isdigit() or len(pincode) != 6:
+            from django.contrib import messages
+            messages.error(request, "Invalid pincode")
+            return redirect("profile")
+
+        # ✅ SAVE AFTER VALIDATION
+        address.name = name
+        address.phone = phone
+        address.address_line = address_line
+        address.city = city
+        address.pincode = pincode
+        address.address_type = address_type
 
         address.save()
+
+        from django.contrib import messages
+        messages.success(request, "Address updated successfully")
 
         return redirect("profile")
 

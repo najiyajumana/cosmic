@@ -3,6 +3,10 @@ from products.models import Product, Category, Brand
 from orders.models import Order, Coupon
 from django.contrib.auth.models import User
 from django.utils import timezone
+from django.db.models import Sum
+
+
+
 
 
 # ---------------- DASHBOARD ----------------
@@ -11,14 +15,18 @@ def dashboard(request):
     if not request.user.is_staff:
         return redirect('login')
 
+    total_revenue = Order.objects.filter(
+        status="Delivered"
+    ).aggregate(Sum("total_price"))["total_price__sum"] or 0
+
     context = {
         "total_products": Product.objects.count(),
         "total_orders": Order.objects.count(),
-        "total_customers": User.objects.filter(is_staff=False).count()
+        "total_customers": User.objects.filter(is_staff=False).count(),
+        "total_revenue": total_revenue   
     }
 
     return render(request, "adminpanel/dashboard.html", context)
-
 
 # ---------------- PRODUCTS ----------------
 def admin_products(request):
@@ -248,7 +256,6 @@ def edit_coupon(request, id):
         coupon.discount = request.POST.get("discount")
         coupon.min_amount = request.POST.get("min_amount")
         coupon.valid_to = request.POST.get("valid_to")
-        coupon.usage_limit = request.POST.get("usage_limit")
 
         coupon.save()
 
@@ -281,3 +288,50 @@ def delete_coupon(request, id):
     get_object_or_404(Coupon, id=id).delete()
 
     return redirect("admin_coupons")
+
+# ================= REVENUE MANAGEMENT =================
+
+
+def revenue_management(request):
+
+    if not request.user.is_staff:
+        return redirect('login')
+
+    # Total Revenue
+    total_revenue = Order.objects.filter(
+        status="Delivered"
+    ).aggregate(Sum("total_price"))["total_price__sum"] or 0
+
+    # Today Revenue
+    today = timezone.now().date()
+
+    today_revenue = Order.objects.filter(
+        created_at__date=today,
+        status="Delivered"
+    ).aggregate(Sum("total_price"))["total_price__sum"] or 0
+
+    # Orders list
+    orders = Order.objects.filter(
+        status="Delivered"
+    ).order_by("-id")
+
+    return render(request, "adminpanel/revenue.html", {
+        "total_revenue": total_revenue,
+        "today_revenue": today_revenue,
+        "orders": orders
+    })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -100,7 +100,13 @@ def login_view(request):
 
                 if user:
                     login(request, user)
-                    return redirect('home')
+
+                    # 🔥 IMPORTANT FIX
+                    if user.is_staff:
+                        return redirect('admin_dashboard')   # admin panel
+                    else:
+                        return redirect('home')              # normal user
+
                 else:
                     error = "Invalid password"
         else:
